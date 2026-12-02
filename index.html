@@ -10,53 +10,10 @@
 <script>
 const $=id=>document.getElementById(id), money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 let type='donation', items=[
-{id:'d1',type:'donation',amount:6300,label:"Tita Nelia"},
-{id:'d2',type:'donation',amount:1500,label:"Pastora Operio"},
-{id:'d3',type:'donation',amount:500,label:"Stef"},
-{id:'d4',type:'donation',amount:1000,label:"Elias"},
-{id:'d5',type:'donation',amount:5000,label:"Carmi"},
-{id:'d6',type:'donation',amount:10080,label:"Junnel"},
-{id:'d7',type:'donation',amount:50000,label:"Boy Yang family"},
-{id:'d8',type:'donation',amount:2000,label:"Ate Luisa"},
-{id:'d9',type:'donation',amount:3780,label:"C. Areinden (friend of Junnel)"},
-{id:'d10',type:'donation',amount:1000,label:"Tita Tessie Batimana"},
-{id:'d11',type:'donation',amount:5000,label:"Cong Magi"},
-{id:'d12',type:'donation',amount:2000,label:"Nesi Acuna"},
-{id:'d13',type:'donation',amount:3780,label:"Am Dizon"},
-{id:'d14',type:'donation',amount:1000,label:"J. Radones"},
-{id:'d15',type:'donation',amount:1000,label:"MK Bukuran"},
-{id:'d16',type:'donation',amount:10000,label:"JCIF Church"},
-{id:'d17',type:'donation',amount:1000,label:"Von Geronimo"},
-{id:'d18',type:'donation',amount:5000,label:"Daniel Delacruz and Coco"},
-{id:'d19',type:'donation',amount:500,label:"Mam Ghie"},
-{id:'d20',type:'donation',amount:1500,label:"Amabell Mercado"},
-{id:'d21',type:'donation',amount:10000,label:"Juzen"},
-{id:'d22',type:'donation',amount:5000,label:"Papang"},
-{id:'d23',type:'donation',amount:2000,label:"A. Macaldo"},
-{id:'d24',type:'donation',amount:1266,label:"Letty (pinsan Mommy)"},
-{id:'d25',type:'donation',amount:2000,label:"Tito Tommy B."},
-{id:'d26',type:'donation',amount:32768.3,label:"Kuya Wheng"},
-{id:'d27',type:'donation',amount:1000,label:"Tita Jovie B."},
-{id:'d28',type:'donation',amount:5000,label:"Ate Joy Batimana"},
-{id:'d29',type:'donation',amount:3000,label:"Marnie Flagne"},
-{id:'d30',type:'donation',amount:2000,label:"MVA Buenaventura"},
-{id:'d31',type:'donation',amount:3000,label:"Kuya Jay Batimana"},
-{id:'d32',type:'donation',amount:3000,label:"JV Asuncion (classmate)"},
-{id:'d33',type:'donation',amount:2000,label:"Quezon Province church"},
-{id:'d34',type:'donation',amount:5040,label:"Mommy Tuning",date:'2026-12-03'}
-,{id:'direct01',type:'direct',amount:10000,label:'Ate Beth and Kuya Mac — medicine purchased directly'}
-,{id:'e1',type:'expense',amount:1700,label:'Tank cost less ₱6,000 refundable deposit',category:'Medical',date:'2026-11-17'}
-,{id:'e2',type:'expense',amount:700,label:'Oxygen refill',category:'Medical',date:'2026-11-19'}
-,{id:'e3',type:'expense',amount:2400,label:'Therapy (2 sessions)',category:'Medical'}
-,{id:'e4',type:'expense',amount:2000,label:'Milk',category:'Medical'}
-,{id:'e5',type:'expense',amount:2000,label:'Doctor checkup at home',category:'Medical'}
-,{id:'e6',type:'expense',amount:700,label:'Oxygen refill',category:'Medical',date:'2026-11-23'}
-,{id:'e7',type:'expense',amount:1200,label:'Therapy',category:'Medical',date:'2026-11-23'}
-,{id:'e8',type:'expense',amount:2700,label:'Milk + oxygen refill',category:'Medical',date:'2026-11-25'}
-,{id:'e9',type:'expense',amount:1200,label:'Therapy',category:'Medical',date:'2026-11-26'}
-,{id:'e10',type:'expense',amount:2000,label:'Ambulance (petty cash)',category:'Petty cash spending',date:'2026-11-28'}
-,{id:'e11',type:'expense',amount:2600,label:'CT scan (petty cash)',category:'Petty cash spending',date:'2026-11-28'}
-,{id:'e12',type:'expense',amount:400,label:'Food (petty cash)',category:'Petty cash spending',date:'2026-11-28'}
+{id:'opening-donations',type:'donation',amount:189014.30,label:'Opening cash donations — itemized donor records withheld'},
+{id:'direct-donation',type:'direct',amount:10000,label:'Direct-use donation — medicine (not available cash)'},
+{id:'opening-expenses',type:'expense',amount:14600,label:'Opening medical expenses — excluding refundable deposit and petty cash',category:'Medical'},
+{id:'petty-spent',type:'expense',amount:5000,label:'Actual petty cash spending — ambulance, CT scan and food',category:'Petty cash spending'}
 ];
 const savings=200000, refundable=6000, pettyAllocated=20000;
 function totals(){const s=t=>items.filter(a=>a.type===t).reduce((v,a)=>v+a.amount,0);return {don:s('donation'),direct:s('direct'),spent:s('expense'),pettySpent:items.filter(a=>a.type==='expense'&&a.category==='Petty cash spending').reduce((v,a)=>v+a.amount,0)}}
